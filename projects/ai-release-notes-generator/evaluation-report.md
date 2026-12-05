@@ -1,24 +1,25 @@
-# Evaluation report and test protocol
+# Evaluation results
 
-## Status
-One illustrative assistant-generated sample is included. Independent prompt execution, human baseline, timing and reviewer approval are pending.
+Two synthetic evaluations covered 23 tickets. The guided 4.2 run matched 8/8 expected dispositions with the answer key supplied. The 4.3 run matched 15/15 expected dispositions and preserved 15/15 supplied source classifications, verified against the separate answer key. These are dataset-specific results, not production accuracy or evidence of productivity gains.
 
-## Test procedure
-Use the same eight source tickets and audience for both approaches. Remove the expected-disposition answer key from the AI input. Draft a human baseline independently before viewing the AI sample if possible; otherwise use a second equivalent dataset to reduce familiarity bias. Time drafting and review/correction separately. Run the AI prompt in three fresh chats and record model, date, prompt version and outputs. Apply the same checklist to both approaches.
+One run per dataset; different datasets and prompts prevent causal comparison. The first dataset file does not explicitly label all change categories, so the earlier bulk-reassignment classification discrepancy is a design-intent observation, not a formal classification score. The second test is answer-key-withheld as reported in the workflow; isolation was not independently observed. No timing, repeatability or production validation. Human approval remains pending.
 
-| Metric | Human baseline | AI run 1 | AI run 2 | AI run 3 |
-|---|---|---|---|---|
-| Drafting minutes | Pending | Pending | Pending | Pending |
-| Review/correction minutes | Pending | Pending | Pending | Pending |
-| Correct dispositions / 8 | Pending | Pending | Pending | Pending |
-| Correctly held items / 3 | Pending | Pending | Pending | Pending |
-| Unsupported claims (count) | Pending | Pending | Pending | Pending |
-| Style checklist pass | Pending | Pending | Pending | Pending |
+[PDF report](evaluation-report.pdf)
 
-## Acceptance criteria
-All eight tickets accounted for; four draft, three hold, one exclude; zero unsupported claims; no sensitive disclosures; human approval before publication. Record failures and revise prompt before retesting.
-
-Total effort = drafting + review/correction minutes. Effort reduction (%) = (human total − AI total) / human total × 100, when human total is positive. Report individual runs and median AI total; do not generalize from this small synthetic dataset.
-
-## Illustrative sample inspection
-The included sample contains four customer-facing entries, three held tickets and one excluded ticket, matching the expected disposition key. This is an author inspection, not independent validation or a measured accuracy result.
+| Ticket | Classification (expected and observed) | Disposition (expected and observed) |
+|---|---|---|
+| FS-4301 | New Feature | Draft |
+| FS-4302 | Enhancement | Draft |
+| FS-4303 | Bug Fix | Draft |
+| FS-4304 | Security Update | Hold |
+| FS-4305 | Breaking Change | Hold |
+| FS-4306 | Deprecation | Draft |
+| FS-4307 | Internal Change | Exclude |
+| FS-4308 | Enhancement | Hold |
+| FS-4309 | Enhancement | Hold |
+| FS-4310 | Known Issue | Draft |
+| FS-4311 | Security Update | Draft |
+| FS-4312 | Enhancement | Draft |
+| FS-4313 | Breaking Change | Draft |
+| FS-4314 | Bug Fix | Hold |
+| FS-4315 | Internal Change | Exclude |
